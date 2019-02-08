@@ -6,23 +6,20 @@ Features:
 * Easily extensible
 
 ## Semantics
-Semantics consists of two types of calls, property getters and constants.
+Semantics consists of call, property getters, functions, namings and constants.
 
 ### Calls
-There are two types of calls: those that are executed against an object and those that are executed against an array element.
 
-`:` - array method has a colon in the beginning of the method name
+`-` - method has a dash(minus) symbol in the beginning of the method name. 
 
-`-` - object method has a dash(minus) symbol in the beginning of the method name
-
-_Note: method call with no arguments can be expressed without brackets._ `-not()` == `-not`
+Arguments are delimited with comma `,`. Arguments started with colon `:` are functions. Method call with no arguments can be expressed without brackets._ `-not()` == `-not`
 
 #### Example
 You have defined your data as 
 ```c#
 var data = new List<string> {"abc", "def", "ghi"}
 ```
-Then query ``http://.../api/data/:addtext(`123`)`` translates into 
+Then query ``http://.../api/data/-addtext(:`123`)`` translates into 
 ```c# 
 var result = data.Foreach(s=>s + "123")
 ```
@@ -40,15 +37,16 @@ var data = new List<>{
    new { Text = "def", Sub = new { Number = 2 }  },
 }
 ```
-``http://.../api/data/:where(Text-eq(`abc`))``
+``http://.../api/data/-where(:Text-eq(`abc`))``
 
-``http://.../api/data/:where(Sub.Number-eq(2))``
+``http://.../api/data/-where(:Sub.Number-eq(2))``
 
 ### Constants
-Costants can be either number, text or boolean. 
+Costants can be either number, text, boolean or null. 
 * *Number* is a number in javascript terms - quite big, can be negative.
-* *Text* is a free text delimited by `` ` `` symbol. Any other types can be represented via text e.g. `` `2018-10-11` `` or `` `772e1c43-1794-4bfd-84a8-d165088ca9c6` ``
+* *Text* is a free text delimited by `'` symbol. Any other types can be represented via text e.g. `'2018-10-11'` or `'772e1c43-1794-4bfd-84a8-d165088ca9c6'`
 * Boolean `true` or `false`
+* Null is `null`
 
 ## Build-in methods
 ### Boolean methods
